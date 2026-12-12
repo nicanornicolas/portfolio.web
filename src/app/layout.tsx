@@ -16,11 +16,11 @@ export const metadata: Metadata = {
     default: 'Nicanor Nicolas | Portfolio',
     template: '%s | Nicanor Nicolas'
   },
-  description: 'Professional portfolio of Nicanor Nicolas, Computer Engineer specializing in web development, AI/ML, and blockchain technologies.',
+  description: 'Nicanor Nicolas, Backend & Network Systems Engineer and Google Cloud Professional Cloud Architect. Production ISP billing, property-tech SaaS, payments, cloud infrastructure and applied AI.',
   metadataBase: new URL(process.env.VERCEL_URL 
     ? `https://${process.env.VERCEL_URL}` 
     : 'https://nicanor-nicolas.vercel.app'),
-  keywords: ['portfolio', 'web development', 'computer engineer', 'AI', 'blockchain', 'machine learning'],
+  keywords: ['backend engineer', 'network systems', 'payments', 'M-Pesa', 'Spring Boot', 'Next.js', 'Google Cloud', 'Terraform', 'AI', 'Kenya'],
   authors: [{ name: 'Nicanor Nicolas' }],
   creator: 'Nicanor Nicolas',
   publisher: 'Nicanor Nicolas',
@@ -31,12 +31,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Nicanor Nicolas | Professional Portfolio',
-    description: 'Computer Engineer specializing in web development, AI/ML, and blockchain technologies.',
-    url: 'https://nicanor-nicolas.netlify.app',
+    description: 'Nicanor Nicolas, Backend & Network Systems Engineer and Google Cloud Professional Cloud Architect. Production ISP billing, property-tech SaaS, payments, cloud infrastructure and applied AI.',
     siteName: 'Nicanor Nicolas Portfolio',
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: '/images/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Nicanor Nicolas - Professional Portfolio',
@@ -48,9 +47,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nicanor Nicolas | Professional Portfolio',
-    description: 'Computer Engineer specializing in web development, AI/ML, and blockchain technologies.',
+    description: 'Nicanor Nicolas, Backend & Network Systems Engineer and Google Cloud Professional Cloud Architect. Production ISP billing, property-tech SaaS, payments, cloud infrastructure and applied AI.',
     creator: '@Nik_aNo',
-    images: ['/images/twitter-image.jpg'],
+    images: ['/images/twitter-image.png'],
   },
   robots: {
     index: true,

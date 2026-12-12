@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nicanor Nicolas – CV – Backend &amp; Network Systems</title><link rel="stylesheet" href="cv.css"></head>
+<body>
+<h1>Nicanor Nicolas</h1>
+<p class="headline">Backend &amp; Network Systems Engineer | Payments Integration · Property-Tech · Applied AI</p>
+<p class="contact">Thika, Kenya · <a href="mailto:nyererenicolas33@gmail.com">nyererenicolas33@gmail.com</a> · <a href="mailto:nicanornicolas4@mylife.mku.ac.ke">nicanornicolas4@mylife.mku.ac.ke</a> · <a href="https://www.linkedin.com/in/nicanornicolas64">linkedin.com/in/nicanornicolas64</a> · <a href="https://github.com/nicanornicolas">github.com/nicanornicolas</a></p>
+
+<h2>Professional Summary</h2>
+<p>Backend and network systems engineer who takes production platforms from design to live operation. Delivered an ISP billing and network-operations platform (IBS) into production as a contractor for Ikonex Systems, spanning MikroTik/WireGuard network provisioning, FreeRADIUS AAA, and M-Pesa payment reconciliation. Builds RentFlow360, a multi-tenant property management SaaS with Stripe, Paystack and Plaid payments, KYC, digital lease signing and AI-assisted workflows. Combines software engineering with hands-on networking, payments compliance and prompt engineering for LLM-powered features. Google Cloud Certified Professional Cloud Architect.</p>
+
+<h2>Selected Work</h2>
+<table>
+<tr><td>IBS backend (in production)</td><td>Spring Boot 3 / PostgreSQL billing, FreeRADIUS AAA and MikroTik network operations for several ISPs: ~465 REST endpoints, 45+ scheduled jobs. <a href="https://github.com/nicanornicolas/Operations-Support-System-Backend-">Source</a> · <a href="https://beesmartbedak.com">Live</a></td></tr>
+<tr><td>IBS web client (in production)</td><td>Next.js 16 back office, investor portal, hotspot captive portal and PPPoE self-renewal. <a href="https://github.com/nicanornicolas/Operations-System-Support-Frontend.">Source</a></td></tr>
+<tr><td>RentFlow360</td><td>Multi-tenant property management SaaS. <a href="https://www.rentflow360.com">rentflow360.com</a> (private codebase)</td></tr>
+<tr><td>POS payments backend</td><td>.NET 8 Clean Architecture POS backend: idempotent HMAC-verified webhooks, offline batch sync, fiat-to-USDC settlement, refund guardrails (private codebase)</td></tr>
+<tr><td>GCP infrastructure</td><td>Six Terraform/Firebase tasks: idempotent Pub/Sub pipelines, capacity redesign (600 → ~24 Firestore writes/s), −73% cost plan. <a href="https://github.com/nicanornicolas/cloud-infrastructure">Source</a></td></tr>
+<tr><td>Open source</td><td>3 merged PRs to ChatterRoom (encrypted WebSocket chat): <a href="https://github.com/PiratesOfDevs/ChatterRoom/pull/45">load benchmark</a>, <a href="https://github.com/PiratesOfDevs/ChatterRoom/pull/66">room limits &amp; idle reaper</a>, <a href="https://github.com/PiratesOfDevs/ChatterRoom/pull/68">structured error codes &amp; telemetry</a></td></tr>
+</table>
+
+<h2>Core Competencies</h2>
+<table>
+<tr><td>Network engineering</td><td>MikroTik RouterOS, zero-touch provisioning (ZTP), WireGuard VPN tunnels, PPPoE and Hotspot services, FreeRADIUS AAA (auth, authorization, accounting), Starlink/WAN uplinks, Nginx reverse proxy, TCP/IP routing, network security</td></tr>
+<tr><td>Payments &amp; fintech</td><td>M-Pesa Daraja (STK Push, callbacks), Stripe and Stripe Connect, Paystack, Plaid, webhook verification, payment reconciliation, double-entry ledger posting, field-level encryption of payment data</td></tr>
+<tr><td>Property management software</td><td>Tenant and lease lifecycle, rent invoicing and collection, tenant screening and KYC (Onfido), digital signatures and lease documents, maintenance workflows, SMS/email notifications</td></tr>
+<tr><td>AI &amp; prompt engineering</td><td>Prompt design and evaluation for LLM features, AI service integration (sidecar architecture), RLHF, reinforcement learning, ML model development (scikit-learn, Pandas, NumPy)</td></tr>
+<tr><td>Backend &amp; data</td><td>Java / Spring Boot, Node.js, TypeScript, Next.js, Python, PostgreSQL (IBS), MySQL / Prisma (RentFlow360), Redis queues and workers, REST API design (Swagger/OpenAPI), S3/MinIO storage</td></tr>
+<tr><td>DevOps &amp; reliability</td><td>Docker Compose, GitHub Actions CI/CD, Linux VPS administration, SSH key-based deployment, health checks, Sentry monitoring, backups and zero-downtime rollouts</td></tr>
+</table>
+
+<h2>Professional Experience</h2>
+<div class="role">
+<h3>Backend &amp; Network Systems Engineer (Contract) — Ikonex Systems, client: IBS</h3>
+<p class="meta">2026 – Present · Kenya</p>
+<p>Delivered IBS, an ISP billing and network-operations (NOC) platform, from development through production for Ikonex Systems as delegate contractor.</p>
+<ul>
+<li>Built the end-to-end subscriber flow: registration and PPPoE line assignment, package selection, M-Pesa payment, RADIUS authorization, CPE dial-in, accounting telemetry, and automated renewal or expiry disconnection.</li>
+<li>Designed zero-touch provisioning (ZTP) for MikroTik routers: each device bootstraps a WireGuard tunnel back to the core, registers itself and receives its configuration automatically.</li>
+<li>Configured FreeRADIUS for PPPoE and Hotspot AAA, linking payment confirmation to instant RADIUS user creation and session accounting.</li>
+<li>Integrated Safaricom M-Pesa Daraja STK Push with a three-level callback reconciliation chain and double-entry ledger posting.</li>
+<li>Led a payment-to-RADIUS audit that found callback URL and routing faults dropping confirmations; unified PPPoE and Hotspot callback handling so paying customers connect immediately.</li>
+<li>Containerised the stack (Spring Boot API, PostgreSQL, FreeRADIUS, WireGuard, Nginx) with Docker Compose and health checks; automated deploys through GitHub Actions over SSH with no-downtime rollouts and preserved data volumes.</li>
+<li>Wrote the router onboarding runbook and live test procedures (Swagger, RADIUS direct auth, MikroTik test ports) used by the operations team.</li>
+</ul>
+</div>
+<div class="role">
+<h3>Backend Engineer — RentFlow360</h3>
+<p class="meta">November 2025 – Present · Washington, WA (remote)</p>
+<p>Build and run RentFlow360, a multi-tenant property management SaaS live at <a href="https://www.rentflow360.com">rentflow360.com</a>.</p>
+<ul>
+<li>Developed property, unit, tenant and lease management modules, including rent invoicing, payment tracking and automated reminders.</li>
+<li>Integrated Stripe (including Connect for landlord payouts), Paystack and Plaid, with signed webhook verification and purpose-specific encryption keys for transaction, user and webhook data.</li>
+<li>Built a digital signature service for lease documents with tamper-evident notarisation, plus Onfido identity verification for tenant screening.</li>
+<li>Designed and integrated AI features through a dedicated AI sidecar service; wrote and iterated prompts for LLM-assisted property-manager and tenant workflows.</li>
+<li>Implemented security controls: TOTP two-factor authentication, field-level encryption of sensitive personal data, CSRF protection, rate limiting and ClamAV scanning of uploaded documents.</li>
+<li>Ran production on a Docker-based Linux VPS with MySQL (Prisma ORM), Redis-backed queues and workers, MinIO (S3) and Cloudinary storage, Twilio SMS, SMTP email and Sentry monitoring.</li>
+</ul>
+</div>
+<div class="role">
+<h3>AI/ML Engineer — SubyTech</h3>
+<p class="meta">June 2025 – Present · Mombasa, Kenya</p>
+<ul>
+<li>Built customer-segmentation models with Random Forest and Logistic Regression, and engineered features from existing data sources.</li>
+<li>Integrated ML services into existing APIs, databases and web servers; refactored legacy code to object-oriented design.</li>
+<li>Defined AI project requirements with stakeholders and built Python visualisations (Matplotlib, Seaborn, Plotly).</li>
+</ul>
+</div>
+<div class="role">
+<h3>Freelance AI Trainer (RLHF &amp; Code) — Scale AI</h3>
+<p class="meta">June 2024 – December 2025 · Remote</p>
+<ul>
+<li>Evaluated and improved LLM code outputs through Reinforcement Learning from Human Feedback, writing prompts and reference solutions.</li>
+<li>Delivered code-focused guidance on applying RLHF methods in real-world projects.</li>
+</ul>
+</div>
+
+<h3>Earlier Experience</h3>
+<ul>
+<li><b>Computer Technician</b>, Thika Computer Consultants — May 2024 – Aug 2024: installed and configured hardware and peripherals.</li>
+<li><b>AI Data Annotator</b>, Oasis Outsourcing — Feb 2024 – Jul 2024: labelled NLP and computer-vision data in CVAT and reviewed peers' work for accuracy.</li>
+<li><b>Technical Writing Intern</b>, CoolMusters — Jun 2022 – May 2023: edited and improved usability of technical documentation.</li>
+<li><b>Data Analyst Intern</b>, IEBC — Feb 2022 – Mar 2022: cleaned and analysed datasets with statistical techniques.</li>
+<li><b>Sales Agent &amp; IT Support</b>, Axiom Telecommunications — May 2020 – Nov 2020: troubleshooting, driver installation, data recovery and customer support.</li>
+</ul>
+
+<h2>Certifications</h2>
+<ul>
+<li><b>Google Cloud Certified — Professional Cloud Architect</b>, Google Cloud, Jul 2026 (valid to Jul 2028) · Credential ID a5c0d9cb32114767b76384f9eb554c6f</li>
+<li><b>Data Scientist Certification</b>, DataCamp, Jun 2026 · DS0029373279752</li>
+<li><b>AI Engineer for Data Scientists</b>, DataCamp, 2026</li>
+<li><b>Internet Governance</b>, Internet Society, 2025</li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+<li><b>B.Sc. Technology in Computer and Electronic Systems</b>, Mount Kenya University — August 2026</li>
+<li><b>AI for Software Engineering</b>, PowerLearnProject Africa — December 2025</li>
+<li><b>Virtual Assistant Programme</b>, ALX Africa — November 2022</li>
+<li><b>Kenya Certificate of Secondary Education</b>, Kakamega School — 2018</li>
+</ul>
+
+<h2>Languages</h2>
+<p>English (professional) · Swahili (advanced) · French (conversational)</p>
+
+<h2>References</h2>
+<p>Available on request.</p>
+</body></html>

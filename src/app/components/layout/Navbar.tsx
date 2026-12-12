@@ -1,152 +1,95 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
 import ThemeToggle from './ThemeToggle'
+import CvMenu from '../ui/CvMenu'
+import { navLinks } from './navLinks'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
 
-  const navLinks = [
-    { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#contact', label: 'Contact' }
-  ]
-
-  // Scroll spy functionality
+  // Scroll spy: highlight the section currently under the navbar
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navLinks.map(link => {
-        const element = document.querySelector(link.href)
-        if (element) {
-          const rect = element.getBoundingClientRect()
-          return {
-            id: link.href.substring(1), // remove #
-            offsetTop: rect.top + window.scrollY,
-            offsetBottom: rect.bottom + window.scrollY
-          }
-        }
-        return null
-      }).filter((section): section is { id: string; offsetTop: number; offsetBottom: number } => section !== null)
-
-      const scrollPosition = window.scrollY + 100 // offset for navbar height
-
-      // Find the current section
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i]
-        if (scrollPosition >= section.offsetTop) {
-          setActiveSection(section.id)
+      const scrollPosition = window.scrollY + 100
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const element = document.querySelector(navLinks[i].href)
+        if (element && scrollPosition >= element.getBoundingClientRect().top + window.scrollY) {
+          setActiveSection(navLinks[i].href.substring(1))
           break
         }
       }
     }
-
-    // Initial check
     handleScroll()
-
-    // Add scroll listener
-    window.addEventListener('scroll', handleScroll)
-    
-    // Cleanup
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [navLinks])
+  }, [])
 
-  const handleLinkClick = (href: string) => {
-    setActiveSection(href.substring(1))
-    setIsOpen(false)
-  }
+  const linkClass = (href: string) =>
+    `text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors relative py-2 ${
+      activeSection === href.substring(1) ? 'font-semibold text-blue-600 dark:text-blue-400' : ''
+    }`
 
   return (
     <nav className="fixed w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-md dark:shadow-gray-700/50 z-50">
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-          Computer Engineer<span className="text-primary-500 dark:text-primary-400">.</span>
-        </div>
+        <a href="#home" className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+          Nicanor Nicolas<span className="text-primary-500 dark:text-primary-400">.</span>
+        </a>
 
-        {/* Mobile Menu Toggle */}
-        <div className="md:hidden flex items-center">
+        {/* Mobile menu toggle */}
+        <div className="lg:hidden flex items-center">
           <ThemeToggle />
-          <button 
+          <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
             className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none ml-2"
           >
-            {isOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {isOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              ) : (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+              )}
+            </svg>
           </button>
         </div>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex space-x-6 items-center">
+        {/* Desktop navigation */}
+        <ul className="hidden lg:flex space-x-5 items-center">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link 
-                href={link.href} 
-                onClick={() => handleLinkClick(link.href)}
-                className={`text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors relative py-2 ${
-                  activeSection === link.href.substring(1) ? 'font-semibold text-blue-600 dark:text-blue-400' : ''
-                }`}
-              >
+              <a href={link.href} onClick={() => setActiveSection(link.href.substring(1))} className={linkClass(link.href)}>
                 {link.label}
                 {activeSection === link.href.substring(1) && (
-                  <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full animate-pulse"></div>
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full animate-pulse" />
                 )}
-              </Link>
+              </a>
             </li>
           ))}
-          {/* Download CV Button for Desktop */}
           <li>
-            <a
-              href="/Nicanor_Nicolas_CV.pdf"
-              download
-              className="btn btn-outline ml-4 px-4 py-2 border border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 hover:bg-blue-600 dark:hover:bg-blue-400 hover:text-white dark:hover:text-white transition-colors rounded-lg"
-            >
-              Download CV <i className="uil uil-file-alt ml-1"></i>
-            </a>
+            <CvMenu align="right" className="ml-2" />
           </li>
           <li>
             <ThemeToggle />
           </li>
         </ul>
 
-        {/* Mobile Navigation */}
+        {/* Mobile navigation */}
         {isOpen && (
-          <div className="absolute top-full left-0 w-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-md md:hidden shadow-lg">
+          <div className="absolute top-full left-0 w-full bg-white/95 dark:bg-gray-800/95 backdrop-blur-md lg:hidden shadow-lg">
             <ul className="flex flex-col items-center py-4 space-y-4">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link 
-                    href={link.href} 
-                    className={`text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors relative py-2 ${
-                      activeSection === link.href.substring(1) ? 'font-semibold text-blue-600 dark:text-blue-400' : ''
-                    }`}
-                    onClick={() => handleLinkClick(link.href)}
-                  >
+                  <a href={link.href} className={linkClass(link.href)} onClick={() => setIsOpen(false)}>
                     {link.label}
-                    {activeSection === link.href.substring(1) && (
-                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full animate-pulse"></div>
-                    )}
-                  </Link>
+                  </a>
                 </li>
               ))}
               <li>
-                <a
-                  href="/Nicanor_Nicolas_CV.pdf"
-                  download
-                  className="btn btn-outline my-2 px-4 py-2 border border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 hover:bg-blue-600 dark:hover:bg-blue-400 hover:text-white dark:hover:text-white transition-colors rounded-lg"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Download CV <i className="uil uil-file-alt ml-1"></i>
-                </a>
+                <CvMenu />
               </li>
             </ul>
           </div>
@@ -156,4 +99,4 @@ const Navbar = () => {
   )
 }
 
-export default Navbar 
+export default Navbar

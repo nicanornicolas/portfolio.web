@@ -10,4 +10,5 @@ declare module '@iconscout/react-unicons' {
   export const UilLinkedinAlt: ComponentType<IconProps>
   export const UilTwitterAlt: ComponentType<IconProps>
   export const UilGithubAlt: ComponentType<IconProps>
+  export const UilEnvelope: ComponentType<IconProps>
 } 

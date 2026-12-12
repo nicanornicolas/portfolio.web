@@ -1,41 +1,35 @@
-'use client'
-
 import React from 'react'
 import Image from 'next/image'
+import { journey } from '@/data/portfolio'
+import CvMenu from '../ui/CvMenu'
 
-const achievements = [
+const highlights = [
   {
-    title: 'AI Innovation Award',
-    description: 'Recognized for developing an advanced AI-powered chatbot using Langchain',
-    year: 2023
+    title: 'ISP platform in production',
+    description:
+      'IBS runs at beesmartbedak.com and serves several internet service providers from one multi-tenant deployment.',
   },
   {
-    title: 'Blockchain Development Certificate',
-    description: 'Advanced certification in Ethereum smart contract development',
-    year: 2022
+    title: 'Google Cloud certified',
+    description: 'Professional Cloud Architect (2026–2028), backed by hands-on GCP, Firebase and Terraform work.',
   },
   {
-    title: 'Open Source Contributor',
-    description: 'Active contributor to multiple open-source projects in AI and web technologies',
-    year: 2021
-  }
+    title: '3 merged open-source PRs',
+    description: 'Load benchmarking, room lifecycle management and protocol telemetry for the ChatterRoom encrypted chat relay.',
+  },
 ]
 
 const About: React.FC = () => {
   return (
-    <section 
-      id="about" 
-      className="py-20 bg-white dark:bg-gray-800"
-    >
+    <section id="about" className="py-20 bg-white dark:bg-gray-800 scroll-mt-20">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Professional Image */}
-          <div className="relative group">
+        <div className="grid md:grid-cols-2 gap-12 items-start">
+          <div className="relative group md:sticky md:top-28">
             <div className="absolute -inset-2 bg-primary-100/50 dark:bg-primary-900/30 rounded-xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500"></div>
             <div className="relative z-10 bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg dark:shadow-gray-900/50">
-              <Image 
-                src="/images/professional-potrait.png" 
-                alt="Nicanor Nicolas Professional Portrait"
+              <Image
+                src="/images/professional-potrait.png"
+                alt="Nicanor Nicolas portrait"
                 width={600}
                 height={600}
                 className="object-cover w-full h-full transform transition-transform duration-500 group-hover:scale-105"
@@ -43,71 +37,57 @@ const About: React.FC = () => {
             </div>
           </div>
 
-          {/* About Content */}
           <div>
-            <h2 className="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-6">
-              About Me
-            </h2>
+            <h2 className="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-6">About Me</h2>
             <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
               <p>
-                As a Computer Engineer with over three years of experience, I specialize in creating 
-                innovative solutions that bridge the gap between cutting-edge technologies and practical 
-                business needs. My expertise spans AI/ML, software development, blockchain technologies, 
-                and cloud computing.
+                I&apos;m a Computer &amp; Electronic Systems engineer based in Kenya. I started in IT support,
+                data analysis and AI data annotation, then spent a year and a half evaluating model-generated
+                code and writing reference solutions for RLHF at Scale AI.
               </p>
               <p>
-                I'm passionate about developing intelligent systems that not only solve complex problems 
-                but also enhance user experiences. My approach combines technical excellence with creative 
-                problem-solving, enabling me to deliver impactful solutions across various domains.
+                Since then I have moved steadily toward owning production systems. At RentFlow360 I build the
+                payments, KYC, digital-signing and AI features of a multi-tenant property SaaS. For Ikonex
+                Systems I took the IBS ISP billing and network-operations platform from development into
+                production, from MikroTik zero-touch provisioning and FreeRADIUS to M-Pesa reconciliation and
+                zero-downtime releases.
+              </p>
+              <p>
+                I care about the unglamorous parts: idempotency, tenancy isolation, test strategy, migrations
+                that never break, and infrastructure that is cheap and observable. I&apos;m a Google Cloud
+                Professional Cloud Architect and a DataCamp-certified Data Scientist.
               </p>
             </div>
 
-            {/* Professional Achievements */}
-            <div className="mt-8">
-              <h3 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-4">
-                Professional Achievements
-              </h3>
-              <div className="space-y-4">
-                {achievements.map((achievement) => (
-                  <div 
-                    key={achievement.title} 
-                    className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border-l-4 border-primary-500 dark:border-primary-400 hover:shadow-md transition-shadow"
-                  >
-                    <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-                      {achievement.title}
-                    </h4>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm">
-                      {achievement.description}
-                    </p>
-                    <span className="text-xs text-primary-600 dark:text-primary-300 font-medium">
-                      {achievement.year}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-8 grid gap-4">
+              {highlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border-l-4 border-primary-500 dark:border-primary-400"
+                >
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100">{item.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm mt-1">{item.description}</p>
+                </div>
+              ))}
             </div>
 
-            {/* Call to Action */}
-            <div className="mt-8">
-              <a 
-                href="/Nicanor_Nicolas_CV.pdf" 
-                download 
-                className="btn btn-primary inline-flex items-center px-6 py-3 bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-600 transition-colors rounded-lg"
-              >
-                Download CV
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  className="h-5 w-5 ml-2" 
-                  viewBox="0 0 20 20" 
-                  fill="currentColor"
-                >
-                  <path 
-                    fillRule="evenodd" 
-                    d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-9.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" 
-                    clipRule="evenodd" 
+            <h3 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mt-10 mb-6">My Journey</h3>
+            <ol className="relative border-l-2 border-primary-200 dark:border-primary-800 ml-2 space-y-6">
+              {journey.map((step) => (
+                <li key={step.title} className="ml-6">
+                  <span
+                    className="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-primary-500 dark:bg-primary-400 border-2 border-white dark:border-gray-800"
+                    aria-hidden="true"
                   />
-                </svg>
-              </a>
+                  <p className="text-xs font-medium text-primary-600 dark:text-primary-300">{step.period}</p>
+                  <h4 className="font-semibold text-gray-800 dark:text-gray-100">{step.title}</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">{step.description}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10">
+              <CvMenu />
             </div>
           </div>
         </div>
@@ -116,4 +96,4 @@ const About: React.FC = () => {
   )
 }
 
-export default About 
+export default About
